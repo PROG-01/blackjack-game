@@ -6,7 +6,6 @@ export async function createShuffledDeck() {
     }
 
     const data = await response.json()
-    
     return data
 } 
 
@@ -18,6 +17,5 @@ export async function drawCards(deckId) {
     }
 
     const data = await response.json()
-
     return data
 }
