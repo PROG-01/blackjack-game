@@ -1,5 +1,6 @@
 import './App.css'
 import { createShuffledDeck, drawCards} from './services/deckApi'
+import { calculateScore } from './utils/blackjack'
 
 function App() {
 
@@ -9,8 +10,10 @@ function App() {
       const deckId = data.deck_id
 
       const cards = await drawCards(deckId)
+      const score = calculateScore(cards.cards)
 
       console.log(cards)
+      console.log(score)
     } 
     catch (error) {
       console.error(error)
