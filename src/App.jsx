@@ -1,28 +1,35 @@
 import './App.css'
 import { createShuffledDeck, drawCards} from './services/deckApi'
 import { calculateScore } from './utils/blackjack'
+import { useState } from 'react'
 
 function App() {
 
-  async function handleTestDeck(){
-    try {
-      const data = await createShuffledDeck()
-      const deckId = data.deck_id
+  const [count, setCount] = useState(4)
+  let playerHand = []
+  let dealerHand = []
 
-      const cards = await drawCards(deckId)
-      const score = calculateScore(cards.cards)
+  async function handleStartGame(){
+    const shuffleDeck = await createShuffledDeck()
+    const deckId = shuffleDeck.deck_id
 
-      console.log(cards)
-      console.log(score)
-    } 
-    catch (error) {
-      console.error(error)
-    }
+    const cards = await drawCards(deckId, count) 
+
+    playerHand = cards.cards.slice(0, 2)
+    dealerHand = cards.cards.slice(2, 4)
+
+    const playerScore = calculateScore(playerHand)
+    const dealerScore = calculateScore(dealerHand)
+
+    console.log(cards.cards)
+    console.log(playerHand)
+    console.log(dealerHand)
+    console.log(`Player: ${playerScore}`, `Dealer: ${dealerScore}`)
   }
 
   return (
     <>
-        <button onClick={handleTestDeck}>click</button>
+        <button onClick={handleStartGame}>click</button>
     </>
   )
 }

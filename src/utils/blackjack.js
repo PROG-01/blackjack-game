@@ -17,7 +17,7 @@ export function calculateScore(cards){
         
     }
 
-    while (score > 21 && ace > 0){
+    while (score > 21 && aces > 0){
         score -= 10
         aces--
     }
